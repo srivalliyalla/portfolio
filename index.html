@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Srivalli Yalla Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE work: developer portfolio, dark glass style inspired by the reference site
+   IDEA a night-time control room for maps and data: grid floor, coloured glows, glass panels
+   PICTURE hero illustration of a monitor showing parcels, a phone with a GPS route, and a database feeding them
+   COLOUR near-black #05060b, glows magenta, green and blue, indigo #6366f1 to purple #a855f7 gradient
+   TYPE Plus Jakarta Sans for everything
+   LAYOUT laptop: hero text left, illustration right; then centred sections with glass cards; phone: one column */
+:root{color-scheme:dark;--bg:#05060b;--ink:#eef0ff;--muted:#a3a8c3;--dim:#6f7593;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--bd:rgba(255,255,255,.1);
+  --a1:#6366f1;--a2:#a855f7;--grad:linear-gradient(90deg,#6366f1,#a855f7);--teal:#2dd4bf}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+.glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(110px);opacity:.55;pointer-events:none}
+.g1{width:520px;height:520px;background:#9d174d;top:6%;left:38%}
+.g2{width:420px;height:420px;background:#065f46;top:38%;left:12%}
+.g3{width:460px;height:460px;background:#1e3a8a;bottom:-8%;right:4%}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--a2);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:10;background:rgba(5,6,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;gap:12px 28px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;margin-right:auto;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:#d6d9ee;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{color:#fff}
+nav a.on{color:#a78bfa;border-color:#8b5cf6}
+section{padding-block:clamp(64px,9vw,120px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(calc(100svh - 64px),860px);padding-block:48px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;border:1px solid rgba(139,92,246,.4);background:rgba(99,102,241,.1);color:#a5b4fc;font-size:14px;font-weight:500;box-shadow:0 0 24px rgba(139,92,246,.18)}
+.pill svg{width:16px;height:16px}
+h1{font-size:clamp(2.9rem,7vw,5.2rem);font-weight:800;margin-top:22px}
+h1 .l1{background:linear-gradient(90deg,#fff,#dcd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{font-size:clamp(1.15rem,2.2vw,1.5rem);font-weight:500;margin-top:18px;min-height:1.6em}
+.type b{font-weight:500}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--a2);margin-left:4px;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:54ch;margin-top:14px;font-size:17px}
+.tech{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tech span{padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--bd);font-size:14px;color:#dfe2f5}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(139,92,246,.35);background:#0b0a1a;color:#fff;box-shadow:0 0 22px rgba(124,58,237,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(124,58,237,.45)}
+.btn.p{background:var(--grad);border-color:transparent}
+.btn svg{width:17px;height:17px}
+.soc{display:flex;gap:14px;margin-top:26px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--bd);color:#cfd3ea}
+.soc a:hover{color:#fff;border-color:rgba(139,92,246,.5)}
+.soc svg{width:20px;height:20px}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(99,102,241,.25))}
+.art .float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.art .float,.caret{animation:none}.btn{transition:none}html{scroll-behavior:auto}}
+.head{text-align:center;max-width:760px;margin:0 auto 44px}
+.head h2{font-size:clamp(2.2rem,4.6vw,3.3rem);font-weight:800}
+.head p{color:var(--muted);margin-top:16px;font-size:17px}
+.head p b{color:#fff;font-weight:600}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--bd);border-radius:18px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.stat{padding:24px;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.45)}
+.stat .row{display:flex;justify-content:space-between;align-items:center}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff}
+.ic svg{width:24px;height:24px}
+.stat b{font-size:2.3rem;font-weight:800}
+.stat h3{font-size:14px;font-weight:600;letter-spacing:.04em;margin-top:18px;color:#e4e6f7}
+.stat p{font-size:14px;color:var(--dim);margin-top:4px}
+.center{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:30px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px;margin-bottom:28px}
+.tabs button{display:grid;justify-items:center;gap:6px;padding:16px 8px;border:0;border-radius:12px;background:transparent;color:#9aa0bd;font:600 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.tabs button svg{width:20px;height:20px}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(168,85,247,.18));color:#fff;box-shadow:inset 0 0 0 1px rgba(139,92,246,.3)}
+.tabs button[aria-selected=true] svg{color:#a78bfa}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{padding:18px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(139,92,246,.45)}
+.thumb{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0d0f1f}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb .when{position:absolute;left:10px;top:10px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(5,6,11,.7);border:1px solid var(--bd)}
+.thumb .live{left:auto;right:10px;background:var(--grad);border:0}
+.card h3{font-size:1.3rem;font-weight:700;margin-top:16px}
+.card .cl{font-size:13.5px;color:#8b90ad;margin-top:4px}
+.card>p{color:var(--muted);font-size:15px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(99,102,241,.14);color:#c7d2fe}
+details{margin-top:auto;padding-top:16px}
+summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14.5px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary svg{width:16px;height:16px;transition:transform .2s}
+details[open] summary svg{transform:rotate(90deg)}
+details ul{margin-top:14px;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:14.5px}
+details li::marker{color:#a78bfa}
+.card a.lk{color:#60a5fa;font-size:14.5px;font-weight:500;text-decoration:none;margin-top:12px;display:inline-flex;gap:6px;align-items:center}
+.card a.lk svg{width:15px;height:15px}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sk{padding:24px}
+.sk .ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,.3),rgba(168,85,247,.2))}
+.sk .ic svg{width:22px;height:22px}
+.sk h3{font-size:1.15rem;font-weight:700;margin-top:16px}
+.sk p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.2fr) 40px minmax(0,1fr);align-items:stretch}
+.col{padding:22px}
+.col h3{font-size:13px;font-weight:700;letter-spacing:.08em;color:#a78bfa;margin-bottom:12px}
+.node{border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin-top:10px;background:rgba(5,6,11,.45)}
+.node b{display:block;font-size:15px;font-weight:600}
+.node span{display:block;font-size:13.5px;color:var(--muted);line-height:1.45}
+.node.n{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.node.n i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--grad);font-weight:700;font-size:13px}
+.col.mid{border-color:rgba(139,92,246,.4);box-shadow:0 0 40px rgba(124,58,237,.18)}
+.arr{display:grid;place-items:center;color:#a78bfa}
+.arr svg{width:24px;height:24px}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.dg{padding:24px}
+.dg h3{font-size:1.1rem;font-weight:700;display:flex;gap:12px;align-items:center}
+.dg h3 i{width:10px;height:10px;border-radius:50%;background:var(--grad);flex:none}
+.dg ul{margin-top:12px;padding-left:1.1em;display:grid;gap:6px;color:var(--muted);font-size:15px}
+.dg li::marker{color:#a78bfa}
+.xp{display:grid;gap:18px;max-width:900px;margin:0 auto}
+.job{padding:22px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 36px}
+.job h3{font-size:1.15rem;font-weight:700}
+.job .cl{font-size:14px;color:#a78bfa;margin-top:4px}
+.job p{color:var(--muted);font-size:15px}
+.ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.ai div{padding:20px}
+.ai b{display:block;font-weight:700}
+.ai span{color:var(--muted);font-size:14.5px}
+.contact{max-width:640px;margin:0 auto;padding:clamp(24px,4vw,40px)}
+.contact h2{font-size:clamp(2rem,4vw,2.6rem);font-weight:800}
+.contact>p{color:var(--muted);margin-top:8px}
+.conn{display:grid;gap:12px;margin-top:26px}
+.conn a{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.04);text-decoration:none}
+.conn a:hover{border-color:rgba(139,92,246,.5)}
+.conn i{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:rgba(99,102,241,.18);color:#c7d2fe}
+.conn i svg{width:20px;height:20px}
+.conn b{display:block;font-weight:700}
+.conn span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.side{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;margin-top:30px}
+.side::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--grad)}
+footer{border-top:1px solid rgba(255,255,255,.07);text-align:center;color:var(--dim);font-size:14px;padding-block:26px calc(30px + env(safe-area-inset-bottom,0px))}
+footer a{color:#a5b4fc}
+footer p+p{margin-top:6px}
+@media(max-width:980px){.cards,.stack,.ai{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.art{max-width:520px}
+  .pipe{grid-template-columns:minmax(0,1fr)}.arr{height:40px}.arr svg{transform:rotate(90deg)}
+  .dgrid,.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.cards,.stack,.ai,.stats{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px}header .wrap{flex-wrap:nowrap;gap:16px}.logo{font-size:17px;flex:none}nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;font-size:14px;scrollbar-width:none}nav a{white-space:nowrap;flex:none}}
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 3v4M21 5h-4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.3-2 4-2 4s2.7-.5 4-2M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5z"/><circle cx="15" cy="9" r="1.5"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.8 3.8 5.8 4.1 5.8 4.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.4 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="logo grad" href="#home">Srivalli Yalla</a>
+  <nav aria-label="Page"><a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#data">Data</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<section id="home" style="padding-block:0"><div class="wrap hero">
+  <div>
+    <span class="pill"><svg><use href="#i-spark"/></svg>7+ years building production platforms</span>
+    <h1><span class="l1">Full Stack</span><br><span class="grad">Developer</span></h1>
+    <p class="type" aria-live="polite"><b id="typed">Web GIS and mapping platforms</b><span class="caret"></span></p>
+    <p class="lead">I build government-scale web and mobile platforms with Angular, React, Node.js and PostgreSQL, from land resurvey and GPS fleet tracking to moving production data from MemSQL and MySQL into PostgreSQL.</p>
+    <div class="tech"><span>Angular</span><span>React</span><span>Node.js</span><span>PostgreSQL</span><span>PostGIS</span><span>Ionic</span><span>Leaflet</span></div>
+    <div class="btns"><a class="btn p" href="Srivalli_Yalla_Resume.pdf" download="Srivalli_Yalla_Resume.pdf"><svg><use href="#i-dl"/></svg>Download CV</a><a class="btn" href="#portfolio">Projects <svg><use href="#i-ext"/></svg></a><a class="btn" href="#contact">Contact <svg><use href="#i-mail"/></svg></a></div>
+    <div class="soc"><a href="https://github.com/srivalliyalla" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a><a href="mailto:valli.yalla@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 520 440">
+      <defs>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+        <linearGradient id="tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+        <linearGradient id="db" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#a5b4fc"/></linearGradient>
+      </defs>
+      <ellipse cx="250" cy="392" rx="190" ry="14" fill="#c7d2fe" opacity=".18"/>
+      <rect x="150" y="372" width="120" height="14" rx="7" fill="#c7d2fe" opacity=".75"/>
+      <rect x="196" y="330" width="28" height="46" fill="#a5b4fc" opacity=".8"/>
+      <rect x="70" y="80" width="300" height="250" rx="16" fill="#1e1b4b" stroke="#a5b4fc" stroke-opacity=".5" stroke-width="2"/>
+      <rect x="84" y="94" width="272" height="222" rx="8" fill="url(#scr)"/>
+      <g fill="#c4b5fd" fill-opacity=".35" stroke="#e0e7ff" stroke-width="2" stroke-opacity=".9">
+        <path d="M100 112h70l-6 60h-68z"/><path d="M170 112h80l4 52-90 8z"/><path d="M250 112h90v58l-86-6z"/>
+        <path d="M96 172l68 0-4 62h-66z"/><path d="M164 172l90-8 2 74-96-4z"/><path d="M254 164l86 6-4 70-80-2z"/>
+        <path d="M94 234h66l-2 66H96z"/><path d="M160 234l96 4-4 62h-94z"/><path d="M256 238l80 2v60h-84z"/>
+      </g>
+      <path d="M164 172l90-8 2 74-96-4z" fill="#f472b6" fill-opacity=".55" stroke="#fff" stroke-width="3"/>
+      <g fill="#fff" stroke="#f472b6" stroke-width="3"><circle cx="164" cy="172" r="6"/><circle cx="254" cy="164" r="6"/><circle cx="256" cy="238" r="6"/><circle cx="160" cy="234" r="6"/></g>
+      <g class="float">
+        <rect x="40" y="40" width="130" height="56" rx="12" fill="url(#tl)" opacity=".92"/>
+        <path d="M58 62h56M58 76h86" stroke="#0b1020" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+        <path d="M128 60l10 8-10 8" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g class="float" style="animation-delay:-2s">
+        <ellipse cx="438" cy="96" rx="46" ry="14" fill="url(#db)"/>
+        <path d="M392 96v66c0 8 21 14 46 14s46-6 46-14V96" fill="#818cf8"/>
+        <path d="M392 118c0 8 21 14 46 14s46-6 46-14M392 140c0 8 21 14 46 14s46-6 46-14" stroke="#e0e7ff" stroke-width="3" fill="none"/>
+        <ellipse cx="438" cy="96" rx="46" ry="14" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+        <path d="M400 190c-20 30-30 50-36 80" stroke="#a78bfa" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+      </g>
+      <g class="float" style="animation-delay:-4s">
+        <rect x="370" y="236" width="100" height="168" rx="16" fill="#312e81" stroke="#c7d2fe" stroke-width="3"/>
+        <rect x="380" y="252" width="80" height="134" rx="6" fill="#0f172a"/>
+        <path d="M390 372c14-20 6-38 24-52s30 2 38-28" stroke="#2dd4bf" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="390" cy="372" r="6" fill="#2dd4bf"/><circle cx="452" cy="292" r="8" fill="#f472b6" stroke="#fff" stroke-width="3"/>
+        <rect x="408" y="240" width="24" height="5" rx="2.5" fill="#c7d2fe" opacity=".6"/>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="head">
+    <h2 class="grad">About Me</h2>
+    <p>Hello, I'm <b>Srivalli Yalla</b>, a full stack developer at Dreamstep Software Innovations. I build web GIS, real-time tracking and municipal platforms used across Andhra Pradesh and beyond. Alongside product work I run the data side: database migration to PostgreSQL, bulk data operations and reconciliation. For the last two years I've used Windsurf and Claude to plan, build and test faster.</p>
+  </div>
+  <div class="center"><a class="btn p" href="#portfolio"><svg><use href="#i-code"/></svg>View Projects</a><a class="btn" href="#contact"><svg><use href="#i-mail"/></svg>Get in Touch</a></div>
+  <div class="stats">
+    <div class="glass stat"><div class="row"><span class="ic"><svg><use href="#i-code"/></svg></span><b>12</b></div><h3>PRODUCTS DELIVERED</h3><p>Web, mobile and data platforms</p></div>
+    <div class="glass stat"><div class="row"><span class="ic"><svg><use href="#i-db"/></svg></span><b>2</b></div><h3>PLATFORMS MIGRATED</h3><p>MemSQL and MySQL to PostgreSQL</p></div>
+    <div class="glass stat"><div class="row"><span class="ic"><svg><use href="#i-award"/></svg></span><b>7+</b></div><h3>YEARS OF EXPERIENCE</h3><p>Since May 2019</p></div>
+  </div>
+</div></section>
+
+<section id="portfolio"><div class="wrap">
+  <div class="head"><h2 class="grad">Portfolio Showcase</h2><p>Projects from the most recent back, and the technology stack behind them.</p></div>
+  <div class="glass tabs" role="tablist" aria-label="Portfolio">
+    <button role="tab" id="t-proj" aria-controls="p-proj" aria-selected="true"><svg><use href="#i-code"/></svg>Projects</button>
+    <button role="tab" id="t-more" aria-controls="p-more" aria-selected="false"><svg><use href="#i-brief"/></svg>Other Work</button>
+    <button role="tab" id="t-stack" aria-controls="p-stack" aria-selected="false"><svg><use href="#i-layers"/></svg>Tech Stack</button>
+  </div>
+  <div id="p-proj" role="tabpanel" aria-labelledby="t-proj" class="cards"></div>
+  <div id="p-more" role="tabpanel" aria-labelledby="t-more" class="cards" hidden></div>
+  <div id="p-stack" role="tabpanel" aria-labelledby="t-stack" class="stack" hidden>
+    <div class="glass sk"><span class="ic"><svg><use href="#i-code"/></svg></span><h3>Frontend</h3><p>Data-heavy dashboards and map interfaces.</p><div class="chips"><span>Angular 7–18</span><span>AngularJS</span><span>React</span><span>TypeScript</span><span>RxJS</span><span>SCSS</span><span>Tailwind</span><span>DevExtreme</span><span>Chart.js</span></div></div>
+    <div class="glass sk"><span class="ic"><svg><use href="#i-server"/></svg></span><h3>Backend and APIs</h3><p>Services, integrations and real-time feeds.</p><div class="chips"><span>Node.js</span><span>Express</span><span>REST</span><span>Socket.IO</span><span>WebSockets</span><span>TCP drivers</span><span>Cron jobs</span><span>Puppeteer</span><span>EJS</span></div></div>
+    <div class="glass sk"><span class="ic"><svg><use href="#i-db"/></svg></span><h3>Databases and data</h3><p>Migration, bulk loads and reconciliation.</p><div class="chips"><span>PostgreSQL</span><span>PostGIS</span><span>MySQL</span><span>MemSQL / SingleStore</span><span>PL/pgSQL</span><span>Batch ETL</span><span>pgvector</span></div></div>
+    <div class="glass sk"><span class="ic"><svg><use href="#i-map"/></svg></span><h3>Geospatial</h3><p>Parcels, layers, projections and file formats.</p><div class="chips"><span>Leaflet</span><span>Turf.js</span><span>Shapefile</span><span>KML / KMZ</span><span>GeoJSON</span><span>UTM / WGS84</span><span>Offline tiles</span></div></div>
+    <div class="glass sk"><span class="ic"><svg><use href="#i-phone"/></svg></span><h3>Mobile</h3><p>Hybrid field apps that work offline.</p><div class="chips"><span>Ionic 3, 4, 6, 8</span><span>Capacitor</span><span>Offline maps</span><span>Camera</span><span>GNSS</span></div></div>
+    <div class="glass sk"><span class="ic"><svg><use href="#i-rocket"/></svg></span><h3>Delivery and AI</h3><p>Builds, tests, deployments and AI tooling.</p><div class="chips"><span>Git</span><span>GitHub Actions</span><span>Docker</span><span>Playwright</span><span>Linux shell</span><span>Python</span><span>Claude Code</span><span>Windsurf</span><span>Cursor</span></div></div>
+  </div>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <div class="head"><h2 class="grad">Data Engineering and Migration</h2><p>I moved two production platforms to PostgreSQL and run the data operations around them: bulk loads, environment refreshes, offline transfers and reconciliation.</p></div>
+  <div class="pipe" aria-label="How I migrate and move data">
+    <div class="glass col"><h3>SOURCES</h3>
+      <div class="node"><b>MemSQL (SingleStore)</b><span>Raw GPS, trip and history tables</span></div>
+      <div class="node"><b>MySQL</b><span>Resurvey models, reports and procedures</span></div>
+      <div class="node"><b>Production databases</b><span>Live data for UAT refreshes</span></div>
+      <div class="node"><b>Files</b><span>Shapefile, KML, GeoJSON, Excel</span></div></div>
+    <div class="arr" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+    <div class="glass col mid"><h3>PROCESS</h3>
+      <div class="node n"><i>1</i><div><b>Extract in batches</b><span>Restartable from the last synced record, sized for tens of millions of rows</span></div></div>
+      <div class="node n"><i>2</i><div><b>Transform and validate</b><span>Map types and IDs, convert SQL and procedures, check projections and geometry</span></div></div>
+      <div class="node n"><i>3</i><div><b>Load and reconcile</b><span>Bulk insert, compare counts, write gap reports, and fix inside reviewed transactions</span></div></div></div>
+    <div class="arr" aria-hidden="true"><svg><use href="#i-arrow"/></svg></div>
+    <div class="glass col"><h3>TARGETS</h3>
+      <div class="node"><b>PostgreSQL / PostGIS</b><span>New production databases</span></div>
+      <div class="node"><b>UAT environments</b><span>Refreshed from production data</span></div>
+      <div class="node"><b>State data centre</b><span>Offline servers with no internet</span></div>
+      <div class="node"><b>Municipal ERP</b><span>Scheduled batch sync</span></div></div>
+  </div>
+  <div class="dgrid">
+    <div class="glass dg"><h3><i></i>MemSQL to PostgreSQL: GPS tracking</h3><ul>
+      <li>Converted the ingestion service and application models to PostgreSQL.</li>
+      <li>Migrated high-volume raw, history and trip-run tables in incremental batches, picking up from the last copied record.</li>
+      <li>Rewrote the hourly and monthly aggregation scripts for PostgreSQL.</li></ul></div>
+    <div class="glass dg"><h3><i></i>MySQL to PostgreSQL: land resurvey</h3><ul>
+      <li>Migrated models, dashboards, reports and legacy stored procedures, and set up connection pooling.</li>
+      <li>Wrote a gap report comparing the two databases object by object.</li>
+      <li>Mapped migrated parcel IDs to their old values so links and history survived the move.</li></ul></div>
+    <div class="glass dg"><h3><i></i>Data operations</h3><ul>
+      <li>Refreshed UAT from production with chunked copy scripts built for very large tables.</li>
+      <li>Moved complete datasets to state data-centre servers with no internet access.</li>
+      <li>Ran bulk imports and exports of spatial files and Excel, and scheduled batch sync from GIS to ERP.</li></ul></div>
+    <div class="glass dg"><h3><i></i>Data quality and reconciliation</h3><ul>
+      <li>Restored survey-to-parcel links from backups: a read-only check first, then the fix in a transaction.</li>
+      <li>Traced and corrected a UTM coordinate drift across a whole group of parcel polygons.</li>
+      <li>Matched report counts against dashboard queries so that figures agree everywhere.</li></ul></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="head"><h2 class="grad">Experience and Education</h2></div>
+  <div class="xp">
+    <div class="glass job"><div><h3>Software Engineer</h3><p class="cl">Dreamstep Software Innovations · May 2022 – present</p></div><p>Build and maintain full-stack GIS and tracking platforms, design REST APIs and integrations, lead database migrations to PostgreSQL, and manage builds and deployments.</p></div>
+    <div class="glass job"><div><h3>Associate Software Engineer</h3><p class="cl">Dreamstep Software Innovations · May 2019 – Apr 2022</p></div><p>Built responsive Angular and Ionic interfaces, reusable components and MySQL-backed reports with cross-functional teams.</p></div>
+    <div class="glass job"><div><h3>M.Tech, Information Technology</h3><p class="cl">UCEK, JNTU Kakinada · 2017 – 2019</p></div><p>Aggregate 75.5%.</p></div>
+    <div class="glass job"><div><h3>B.Tech, Computer Science</h3><p class="cl">Prasiddha College of Engineering and Technology · 2013 – 2017</p></div><p>Aggregate 78%.</p></div>
+  </div>
+  <div class="head" style="margin:64px auto 24px"><h2 class="grad" style="font-size:clamp(1.7rem,3.4vw,2.3rem)">AI-assisted development</h2><p>Two years with Windsurf and Claude Code, and more recently Cursor. I plan with them, then review and test everything against real data.</p></div>
+  <div class="ai">
+    <div class="glass"><b>Migration</b><span>Planned and scripted the moves to PostgreSQL, with gap reports and batch strategies.</span></div>
+    <div class="glass"><b>GIS features</b><span>Map components, boundary uploads, projection checks and drift analysis.</span></div>
+    <div class="glass"><b>Integration</b><span>GIS to ERP sync, external APIs and offline data-centre transfers.</span></div>
+    <div class="glass"><b>Device data</b><span>GPS device drivers and the ingestion service, tested with sample packets.</span></div>
+    <div class="glass"><b>Delivery</b><span>GitHub Actions CI/CD, Playwright tests, and Linux and Python scripts.</span></div>
+    <div class="glass"><b>Documentation</b><span>Workflow documents, technical overviews and audit test guides.</span></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="glass contact">
+    <h2 class="grad">Get in Touch</h2>
+    <p>Open to full-stack, GIS and data engineering roles. Send me a message and let's talk.</p>
+    <div class="side">Connect With Me</div>
+    <div class="conn">
+      <a href="mailto:valli.yalla@gmail.com"><i><svg><use href="#i-mail"/></svg></i><div><b>Email</b><span>valli.yalla@gmail.com</span></div></a>
+      <a href="https://github.com/srivalliyalla"><i><svg><use href="#i-gh"/></svg></i><div><b>GitHub</b><span>@srivalliyalla</span></div></a>
+      <a href="Srivalli_Yalla_Resume.pdf" download="Srivalli_Yalla_Resume.pdf"><i><svg><use href="#i-dl"/></svg></i><div><b>Resume</b><span>Download CV (PDF)</span></div></a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>© 2026 Srivalli Yalla. All rights reserved.</p>
+  <p>Also: a <a href="https://srivalliyalla.github.io/sample_test_ulb-boundary-map/">sample ULB boundary map</a>, built while learning GitHub Actions.</p>
+</div></footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const art={
+    ai:'<rect width="320" height="180" fill="#120a24"/><g stroke="#a78bfa" stroke-width="2" opacity=".7"><path d="M60 90L130 50M60 90L130 130M130 50L200 90M130 130L200 90M200 90L265 55M200 90L265 125M130 50L130 130"/></g><g fill="#a855f7"><circle cx="60" cy="90" r="10"/><circle cx="200" cy="90" r="14" fill="#f472b6"/></g><g fill="#6366f1"><circle cx="130" cy="50" r="9"/><circle cx="130" cy="130" r="9"/><circle cx="265" cy="55" r="8"/><circle cx="265" cy="125" r="8"/></g><path d="M20 160l40-20 40 8 40-30 40 10 40-40 40 12 40-30" stroke="#facc15" stroke-width="3" fill="none"/>',
+    erp:'<rect width="320" height="180" fill="#07162a"/><g fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"><rect x="30" y="40" width="90" height="100" rx="10"/><rect x="200" y="40" width="90" height="100" rx="10"/></g><g fill="#93c5fd" opacity=".8"><rect x="45" y="58" width="60" height="8" rx="4"/><rect x="45" y="76" width="44" height="8" rx="4"/><rect x="45" y="94" width="54" height="8" rx="4"/><rect x="215" y="58" width="60" height="8" rx="4"/><rect x="215" y="76" width="40" height="8" rx="4"/><rect x="215" y="94" width="52" height="8" rx="4"/></g><path d="M128 76h64M184 68l10 8-10 8M192 106h-64M136 98l-10 8 10 8" stroke="#2dd4bf" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    gis:'<rect width="320" height="180" fill="#1a1140"/><g fill="#7c3aed" fill-opacity=".35" stroke="#c4b5fd" stroke-width="2"><path d="M20 20h90l-8 70H18z"/><path d="M110 20h100l4 62-112 8z"/><path d="M210 20h92v66l-88-4z"/><path d="M18 90h84l-4 72H20z"/><path d="M102 90l112-8 2 82-116-2z"/><path d="M214 82l88 4v76h-86z"/></g><path d="M102 90l112-8 2 82-116-2z" fill="#f472b6" fill-opacity=".6" stroke="#fff" stroke-width="3"/><g fill="#fff" stroke="#f472b6" stroke-width="2.5"><circle cx="102" cy="90" r="5"/><circle cx="214" cy="82" r="5"/><circle cx="216" cy="164" r="5"/><circle cx="100" cy="162" r="5"/></g>',
+    trk:'<rect width="320" height="180" fill="#04161a"/><g stroke="#134e4a" stroke-width="10" stroke-linecap="round" fill="none"><path d="M0 120h320M90 0v180M230 0v180M0 50h320"/></g><path d="M20 150C70 150 80 120 90 100s30-50 70-50 50 20 70 0 40-30 70-30" stroke="#2dd4bf" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="20" cy="150" r="7" fill="#2dd4bf"/><circle cx="300" cy="20" r="9" fill="#f472b6" stroke="#fff" stroke-width="3"/><path d="M160 50l-10-22h20z" fill="#facc15"/>',
+    rev:'<rect width="320" height="180" fill="#0f1024"/><g fill="#6366f1"><rect x="40" y="110" width="30" height="50" rx="4"/><rect x="85" y="80" width="30" height="80" rx="4"/><rect x="130" y="95" width="30" height="65" rx="4"/><rect x="175" y="55" width="30" height="105" rx="4" fill="#a855f7"/><rect x="220" y="70" width="30" height="90" rx="4"/></g><path d="M40 60l45-20 45 15 45-30 45 10 45-15" stroke="#2dd4bf" stroke-width="3" fill="none"/><g fill="#2dd4bf"><circle cx="40" cy="60" r="4"/><circle cx="85" cy="40" r="4"/><circle cx="130" cy="55" r="4"/><circle cx="175" cy="25" r="4"/><circle cx="220" cy="35" r="4"/><circle cx="265" cy="20" r="4"/></g>',
+    web:'<rect width="320" height="180" fill="#0c1226"/><rect x="30" y="22" width="260" height="140" rx="10" fill="#151d3b" stroke="#818cf8" stroke-width="2"/><path d="M30 46h260" stroke="#818cf8" stroke-width="2"/><g fill="#f472b6"><circle cx="44" cy="34" r="4"/><circle cx="58" cy="34" r="4" fill="#facc15"/><circle cx="72" cy="34" r="4" fill="#2dd4bf"/></g><rect x="46" y="60" width="120" height="14" rx="7" fill="#a5b4fc"/><rect x="46" y="82" width="90" height="8" rx="4" fill="#6366f1"/><g fill="#6366f1" opacity=".6"><rect x="46" y="104" width="70" height="44" rx="6"/><rect x="126" y="104" width="70" height="44" rx="6"/><rect x="206" y="104" width="70" height="44" rx="6" fill="#a855f7"/></g><rect x="190" y="58" width="86" height="34" rx="8" fill="#2dd4bf" opacity=".8"/>',
+    heat:'<rect width="320" height="180" fill="#160818"/><g><circle cx="90" cy="80" r="60" fill="#f43f5e" opacity=".35"/><circle cx="90" cy="80" r="30" fill="#f97316" opacity=".6"/><circle cx="220" cy="110" r="50" fill="#a855f7" opacity=".35"/><circle cx="220" cy="110" r="22" fill="#f472b6" opacity=".7"/><circle cx="260" cy="40" r="26" fill="#6366f1" opacity=".5"/></g><path d="M20 20l100 10 60-14 120 20v130l-110-10-70 14L20 160z" fill="none" stroke="#fda4af" stroke-width="2" stroke-dasharray="6 5"/>',
+    pin:'<rect width="320" height="180" fill="#0a1420"/><g stroke="#1e3a5f" stroke-width="2" fill="none"><path d="M30 30l90-12 70 20 100-10 10 130-110 10-80-14-80 6z"/><path d="M120 18l-10 150M190 38l10 130M30 95h270"/></g><g fill="#38bdf8"><path d="M80 70a14 14 0 1 1 28 0c0 12-14 26-14 26S80 82 80 70z"/><path d="M210 60a14 14 0 1 1 28 0c0 12-14 26-14 26s-14-14-14-26z" fill="#f472b6"/><path d="M150 112a14 14 0 1 1 28 0c0 12-14 26-14 26s-14-14-14-26z" fill="#facc15"/></g><g fill="#0a1420"><circle cx="94" cy="70" r="5"/><circle cx="224" cy="60" r="5"/><circle cx="164" cy="112" r="5"/></g><path d="M94 96c30 10 50 30 70 42M224 86c-20 20-40 30-60 52" stroke="#a5b4fc" stroke-width="2" stroke-dasharray="5 5" fill="none"/>'
+  };
+  const P=[
+    {when:"Nov 2026 – now",live:1,art:"ai",t:"GoldSense AI",c:"Personal project",d:"An AI platform for gold-market intelligence: live prices, macro data and news sentiment, machine-learning forecasts and plain-language answers.",tags:["React","Node.js","TypeScript","pgvector","Python","MCP","Docker"],
+     b:["Wrote the requirements, the architecture and the design decisions first.","Set up an Express and TypeScript backend and a Docker Compose stack.","Roadmap: real-time streaming, LLM tool calling, RAG, agents, forecasting and MCP."],link:["https://github.com/srivalliyalla/goldsenseAI","GitHub"]},
+    {when:"2026 – now",live:1,art:"erp",t:"GIS to ERP Property Tax",c:"Municipal ERP integration",d:"Connects surveyed parcels to the municipal ERP so that verified properties become tax assessments.",tags:["Node.js","PostgreSQL","REST APIs","Batch jobs"],
+     b:["Built secured external APIs and batch sync of assessments for each ULB schema.","Built the new property-tax workflow from creation to commissioner approval.","Built a sync dashboard that tracks synced, pending and unmapped records."]},
+    {when:"2023 – now",live:1,art:"gis",t:"GIS-Based Land Resurvey & Field Operations Platform",c:"Urban Land Resurvey: web GIS and Ionic field app, Andhra Pradesh",d:"An end-to-end system to survey, verify and certify urban land parcels across the state's urban local bodies.",tags:["Angular","Ionic","PostGIS","Leaflet","Turf.js","Socket.IO","Puppeteer"],
+     b:["Built parcel drawing and editing (merge, cut, subtract, buffer, auto-numbering) with topology checks.","Built spatial file import and export with WGS84, UTM 43N/44N and state-boundary validation.","Generated parcel maps and Telugu land certificates as A4 PDFs, plus DLR and RoR reports.","Built ground-truthing forms, survey linkage, appeal workflows and an IGRS document check.","Built real-time sync across users with WebSocket and Socket.IO.","Built a ticketing and workflow module for project phases, issues, tasks and status.","Field app: offline tiles, imagery cache, GNSS rover import, Playwright tests.","Led the move from MySQL to PostgreSQL."]},
+    {when:"2022 – 2023",art:"rev",t:"TSRTC Commercials",c:"Telangana State Road Transport Corporation",d:"Revenue management for commercial assets at bus stations: stalls, fuel outlets and advertisements.",tags:["Angular 13","Node.js","MySQL","AWS S3"],
+     b:["Set up a five-level organisation hierarchy with role-based access and dashboards.","Built stall allocation, vendor agreements, documents and monthly rent invoicing.","Built fuel and advertisement expense and invoice approval flows with PDF invoices.","Built custom reports with multi-level headers and PDF export."]},
+    {when:"2022 – 2026",art:"heat",t:"APCMMS / OWMS 2",c:"Municipal monitoring platform",d:"Monitoring for grievances, engineering works, animal control and civic services.",tags:["Angular","Node.js","Leaflet","MySQL"],
+     b:["Built grievance heatmaps for every ward secretariat, with drill-down from state to district to ULB.","Built a location finder that returns the revenue and election ward for any point.","Converted KML, KMZ, GeoJSON and zipped shapefiles into map polygons."]},
+    {when:"2021 – now",live:1,art:"trk",t:"Real-Time Vehicle Tracking & Fleet Management Platform",c:"WeTrackOn Enterprise: municipal corporations, CLAP, Jaipur, Dehradun",d:"GPS fleet tracking and management for municipal sanitation and transport vehicles, with live GPS visualisation on Leaflet maps.",tags:["Angular 17","React","Node.js","Ionic","PostgreSQL","MemSQL","Leaflet","Tailwind"],
+     b:["Processed raw GPS data from IMEI-based devices for accurate location mapping and sync.","Built live tracking and route playback with speed control, smoothing and interpolation.","Built trip scheduling, route deviation, parking points, ward coverage and working hours.","Built alerts for overspeed, delays, stoppages, fence exits and unauthorised movement.","Split ingestion into TCP device drivers (GT800, ME162) and an HTTP ingest API.","Optimised queries for large datasets and moved the platform from MemSQL to PostgreSQL."]},
+    {when:"2019 – 2025",art:"trk",t:"WeTrackOn and Mobile App",c:"Vijayawada, Rajahmundry and Tirupati corporations",d:"The original vehicle tracking product, and my first project.",tags:["AngularJS","Ionic 4","Node.js","MySQL","EJS"],
+     b:["Built distance, working-hours, trip and coverage reports with PDF and Excel export.","Built weighment screens, driver management and parking-point alerts.","Built playback and live tracking in the Ionic mobile app."]},
+    {art:"erp",t:"APSFL Business Support System (BSS)",c:"Andhra Pradesh State FiberNet",d:"A full-stack business support system with a hybrid mobile app for operators and customers.",tags:["Angular","React","Node.js","Ionic","MemSQL","Razorpay","PayU"],
+     b:["Built REST APIs, middleware, request processing and authentication workflows.","Built Ionic app features for access to business services across devices.","Integrated Aadhaar APIs to fetch and verify customer details at onboarding.","Integrated Razorpay and PayU payment gateways."]},
+    {art:"pin",t:"Election Management System",c:"GIS field monitoring",d:"Real-time location tracking and monitoring of field personnel during election operations.",tags:["Angular","React","Node.js","Leaflet"],
+     b:["Built real-time location tracking of field staff.","Built Leaflet map views to monitor live field activity and movements."]},
+    {art:"web",t:"CDMA Public Services Website",c:"Commissioner & Director of Municipal Administration",d:"A responsive public website giving citizens dynamic service information.",tags:["React","Node.js","JavaScript","HTML","CSS"],
+     b:["Built reusable React components.","Integrated REST APIs to load dynamic content and service information.","Built responsive layouts for desktop and mobile."]}
+  ];
+  const M=[
+    {art:"trk",t:"Municipal Waste Management & Operations Platform",c:"Online Waste Management System",d:"Hybrid web and mobile app for monitoring municipal waste collection and transport.",tags:["Angular","Node.js","Ionic","MemSQL"],
+     b:["Integrated external APIs for attendance, waste collection, weighment and transport workflows.","Optimised backend queries on large datasets for performance and real-time sync across web and mobile."]},
+    {art:"rev",t:"Collection & Payment Management System",c:"Collect and Pay",d:"Monitoring of user charges, financial transactions and collection activity.",tags:["Angular","Node.js","MemSQL","Chart.js"],
+     b:["Built Chart.js dashboards for collection trends, transaction summaries and financial performance.","Built billing and data integration workflows with optimised MemSQL reporting queries."]}
+  ];
+  const card=p=>`<article class="glass card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.art]}</svg>${p.when?`<span class="when">${esc(p.when)}</span>`:""}${p.live?`<span class="when live">Active</span>`:""}</div>
+    <h3>${esc(p.t)}</h3><p class="cl">${esc(p.c)}</p><p>${esc(p.d)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+    ${p.link?`<a class="lk" href="${esc(p.link[0])}">${esc(p.link[1])} <svg><use href="#i-ext"/></svg></a>`:""}
+    ${p.b?`<details><summary>Details <svg><use href="#i-arrow"/></svg></summary><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</article>`;
+  document.getElementById("p-proj").innerHTML=P.map(card).join("");
+  document.getElementById("p-more").innerHTML=M.map(card).join("");
+
+  const tabs=[...document.querySelectorAll('[role=tab]')];
+  function show(t){tabs.forEach(b=>{const on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute("aria-controls")).hidden=!on})}
+  tabs.forEach((b,i)=>{b.addEventListener("click",()=>show(b));b.addEventListener("keydown",e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const n=tabs[(i+d+tabs.length)%tabs.length];show(n);n.focus()}})});
+  show(tabs[0]);
+
+  const links=[...document.querySelectorAll("nav a")];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+  document.querySelectorAll("main section[id]").forEach(s=>io.observe(s));
+
+  const words=["Web GIS and mapping platforms","Real-time GPS fleet tracking","MemSQL and MySQL to PostgreSQL","MEAN and MERN stack apps","Angular, React, Node.js and Ionic"];
+  const el=document.getElementById("typed");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let w=0,i=words[0].length,del=true;
+    const tick=()=>{const s=words[w];if(del){i--;if(i<=0){del=false;w=(w+1)%words.length}}else{i++;if(i>=words[w].length){del=true;el.textContent=words[w];return setTimeout(tick,1800)}}
+      el.textContent=words[w].slice(0,i);setTimeout(tick,del?35:70)};
+    setTimeout(tick,2200);
+  }
+}
+</script>
+</body>
+</html>
