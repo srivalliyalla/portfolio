@@ -78,6 +78,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .notes{margin:8px 0 0;padding-left:18px;color:#c7cbe6;font-size:13px}
 .notes li{margin:3px 0}
 .warn{color:#fdba74}
+.ats{display:flex;align-items:center;gap:14px}
+.ring{--v:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c,#6366f1) calc(var(--v)*1%),#23284a 0)}
+.ring b{width:58px;height:58px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:20px;font-weight:800}
+.checks{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.checks li{display:flex;gap:8px;padding:5px 0;border-top:1px solid var(--bd)}
+.checks .pt{margin-left:auto;color:var(--mu);white-space:nowrap}
+.checks .y{color:#86efac}.checks .n{color:#fdba74}
+.badge{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:#0c0f20}
 @media(max-width:999px){
   nav.tabs{display:flex;position:sticky;top:61px;z-index:19;background:var(--bg);border-bottom:1px solid var(--bd)}
   nav.tabs button{flex:1;padding:11px 0;background:none;border:0;border-bottom:2px solid transparent;font-weight:700;color:var(--mu);cursor:pointer}
@@ -127,6 +135,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
         <div class="row"><span class="hint">Add tapped skills to:</span><select id="addto" class="grow"></select></div>
         <div class="chips" id="m-no"></div>
       </div>
+      <div class="card" id="ats-card">
+        <h2>ATS score <small>estimate, updates as you edit</small></h2>
+        <div class="ats"><div class="ring" id="ats-ring"><b id="ats-num">–</b></div><p class="hint grow" id="ats-sum" style="margin:0"></p></div>
+        <ul class="checks" id="ats-list"></ul>
+      </div>
       <div class="card" id="ai-out" hidden>
         <h2>AI changes</h2>
         <ul class="notes" id="ai-notes"></ul>
@@ -139,7 +152,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 
   <div class="col" data-panel="preview">
     <div class="preview-wrap">
-      <div class="row" style="margin-bottom:8px"><span class="hint grow" id="pg-info">Preview</span><button class="btn sm" id="b-pdf2">Download PDF</button></div>
+      <div class="row" style="margin-bottom:8px"><span class="badge" id="ats-badge" title="ATS score estimate">ATS –</span><span class="hint grow" id="pg-info">Preview</span><button class="btn sm" id="b-pdf2">Download PDF</button></div>
       <div class="paper-box" id="paper-box"><div class="paper" id="paper"></div></div>
     </div>
   </div>
@@ -305,21 +318,59 @@ function renderPreview(){
  if(d.education.length)h+=`<div class="h2">Education</div>`+d.education.map(x=>`<div class="r"><span><b>${esc(x.degree)}</b> · <i>${esc(x.school)}</i></span><span class="d">${esc(x.dates)}</span></div>`).join("");
  $("paper").innerHTML=h;fitPaper();
  const hpx=$("paper").scrollHeight,pages=hpx/1123;
+ lastPages=pages;updateAts();
  $("pg-info").innerHTML=pages>1.03?`<span class="warn">About ${pages.toFixed(1)} pages: the PDF will shrink the text to fit one page if it can.</span>`:"Fits on one page";
 }
 function fitPaper(){const box=$("paper-box"),p=$("paper");const sc=Math.min(1,box.clientWidth/794);p.style.transform=`scale(${sc})`;box.style.height=(p.scrollHeight*sc)+"px"}
 addEventListener("resize",fitPaper);
 
+/* ---------- ATS score (estimate) ---------- */
+let lastPages=1;
+const VERBS=/^(built|developed|designed|led|implemented|integrated|created|managed|optimi[sz]ed|migrated|delivered|automated|improved|reduced|increased|launched|maintained|engineered|architected|processed|performed|collaborated|configured|deployed|refactored|tested|wrote|owned|drove|established|streamlined|converted|run|ran|build|develop|design|lead|manage|use|used|enabled|added|introduced|mentored|reviewed|resolved|analy[sz]ed|scaled|secured|modernised|modernized)\b/i;
+function updateAts(){
+ const d=S.data,jd=(S.jd||"").trim(),hasJd=jd.length>=40,items=[];
+ const add=(ok,label,pts,max,tip)=>items.push({ok,label,pts,max,tip});
+ // 1. keywords (45)
+ if(hasJd){const r=matchKw();const tot=r.ok.length+r.no.length;const k=tot?r.ok.length/tot:1;
+  add(k>=.8,`JD keywords in resume: ${r.ok.length}/${tot}`,Math.round(45*k),45,r.no.length?"Missing: "+r.no.slice(0,6).join(", "):"");
+  // 2. title (10)
+  const TW=["react","node","full stack","mern","mean","frontend","front-end","backend","back-end","angular","javascript","typescript","gis","software engineer","developer","engineer"];
+  const jdT=TW.filter(w=>jd.toLowerCase().includes(w)),tl=(d.title||"").toLowerCase();
+  const tm=jdT.length?jdT.filter(w=>tl.includes(w)).length/jdT.length:1;
+  add(tm>=.6,"Title line matches the job's title words",Math.round(10*tm),10,tm<.6?"Use the JD's job title words in your title line.":"");
+  // 3. summary keywords (5)
+  const inSum=r.ok.filter(n=>{const p=KW.find(x=>x[0]===n);return p&&rx(p[1]).test(d.summary)}).length;
+  add(inSum>=3,`Top JD skills in summary: ${inSum}`,Math.min(5,Math.round(inSum*5/3)),5,inSum<3?"Mention 3+ of the JD's main skills in the summary.":"");
+ }
+ // 4. sections & contact (15)
+ const ct=d.contact.map(c=>c.text).join(" ");
+ const em=/@/.test(ct),ph=/\d{8,}|\d{5}\s?\d{5}/.test(ct.replace(/[\s+-]/g,m=>m===" "?" ":""));
+ const secs=[d.skills.length,d.experience.length,d.education.length,d.projects.length].filter(Boolean).length;
+ add(em&&ph&&secs===4,"Email, phone and standard sections",(em?3:0)+(ph?3:0)+Math.round(secs*9/4),15,!em||!ph?"Add your email and phone.":secs<4?"Keep Skills, Experience, Projects and Education sections.":"");
+ // 5. bullets (15)
+ const B=[...d.experience.flatMap(x=>x.bullets),...d.projects.flatMap(x=>x.bullets)];
+ const verb=B.length?B.filter(b=>VERBS.test(b.trim())).length/B.length:0;
+ const nums=B.length?B.filter(b=>/\d/.test(b)).length/B.length:0;
+ const longB=B.filter(b=>b.length>230).length;
+ add(verb>=.8,`Points starting with an action verb: ${Math.round(verb*100)}%`,Math.round(8*Math.min(1,verb/.8)),8,verb<.8?"Start each point with a verb like Built, Led, Developed.":"");
+ add(nums>=.3,`Points with numbers or results: ${Math.round(nums*100)}%`,Math.round(4*Math.min(1,nums/.3)),4,nums<.3?"Add real numbers where you have them (users, records, %, time saved).":"");
+ add(!longB,"Points are short (max ~2 lines)",longB?1:3,3,longB?`${longB} point(s) are too long; split or trim them.`:"");
+ // 6. length (10)
+ add(lastPages<=1.03,"Fits on one page",lastPages<=1.03?10:lastPages<=1.25?6:2,10,lastPages>1.03?"Trim points so it fits one page.":"");
+ const max=items.reduce((a,x)=>a+x.max,0),got=items.reduce((a,x)=>a+x.pts,0),pct=Math.round(got/max*100);
+ const col=pct>=80?"#22c55e":pct>=60?"#eab308":"#f97316";
+ const ring=$("ats-ring");ring.style.setProperty("--v",pct);ring.style.setProperty("--c",col);
+ $("ats-num").textContent=pct;$("ats-badge").textContent="ATS "+pct+(hasJd?"":"*");$("ats-badge").style.borderColor=col;
+ $("ats-sum").innerHTML=(hasJd?(pct>=80?"Strong match for this JD.":pct>=60?"Decent. Fix the orange items to improve it.":"Weak match. Add the JD's skills you really have and fix the orange items."):"Paste a job description to include keyword and title matching. *Without a JD this checks format only.")+" This is an estimate: each company's ATS scores differently.";
+ $("ats-list").innerHTML=items.map(x=>`<li><span class="${x.ok?"y":"n"}">${x.ok?"✓":"!"}</span><span>${esc(x.label)}${x.tip?`<br><small class="hint">${esc(x.tip)}</small>`:""}</span><span class="pt">${x.pts}/${x.max}</span></li>`).join("");
+}
+
 /* ---------- JD matching ---------- */
 const KW=[["React","react(?:\\.?js)?"],["Next.js","next\\.?js"],["Redux","redux"],["React Native","react native"],["Hooks","hooks"],["Context API","context api"],["Zustand","zustand"],["Node.js","node(?:\\.?js)?"],["Express.js","express(?:\\.?js)?"],["Angular","angular(?!js)"],["AngularJS","angularjs"],["Vue","vue(?:\\.?js)?"],["JavaScript","javascript|\\bes6"],["TypeScript","typescript"],["HTML","html5?"],["CSS","css3?"],["SCSS/SASS","s[ac]ss"],["Tailwind","tailwind"],["Bootstrap","bootstrap"],["Material UI","material[- ]?ui|\\bmui\\b"],["MongoDB","mongo(?:db)?"],["Mongoose","mongoose"],["PostgreSQL","postgres(?:ql)?"],["MySQL","mysql"],["SQL","sql"],["NoSQL","nosql"],["Redis","redis"],["PostGIS","postgis"],["REST APIs","rest(?:ful)?(?: api)?"],["GraphQL","graphql"],["Microservices","micro-?services?"],["Socket.io","socket\\.?io"],["WebSockets","web ?sockets?"],["JWT","jwt"],["OAuth","oauth"],["Authentication","authentication|auth\\b"],["Docker","docker"],["Kubernetes","kubernetes|k8s"],["AWS","aws|amazon web services"],["Azure","azure"],["GCP","gcp|google cloud"],["Firebase","firebase"],["CI/CD","ci ?/ ?cd|continuous integration"],["GitHub Actions","github actions"],["Jenkins","jenkins"],["Git","git(?!hub)"],["Linux","linux"],["Nginx","nginx"],["Jest","jest"],["React Testing Library","testing library"],["Cypress","cypress"],["Playwright","playwright"],["Unit testing","unit test"],["Webpack","webpack"],["Vite","vite"],["Agile","agile"],["Scrum","scrum"],["Jira","jira"],["Responsive design","responsive"],["Accessibility","accessib|a11y|wcag"],["Performance optimisation","performance"],["Python","python"],["Java","java(?!script)"],["Kafka","kafka"],["Elasticsearch","elastic ?search"],["Leaflet","leaflet"],["GIS","\\bgis\\b|geospatial"],["Ionic","ionic"],["Capacitor","capacitor"],["Chart.js","chart\\.?js"],["D3.js","\\bd3"],["Data migration","migrat"],["ETL","\\betl\\b"],["Prisma","prisma"],["Sequelize","sequelize"],["Storybook","storybook"],["Figma","figma"],["LLM","\\bllms?\\b|large language model"],["Generative AI","gen(?:erative)? ?ai"],["Prompt engineering","prompt"],["RAG","\\brag\\b"],["AI tools","\\bai\\b|copilot|cursor|claude"],["MERN","\\bmern\\b"],["MEAN","\\bmean stack|\\bmean\\b"],["Full stack","full[- ]?stack"],["Payment gateway","payment gateway|razorpay|stripe|payu"],["Mobile apps","mobile app|hybrid app"],["System design","system design"],["Code review","code review"]];
 const rx=p=>new RegExp("(^|[^a-z0-9])(?:"+p+")","i");
 function resumeText(){const d=S.data;return [d.title,d.summary,...d.skills.map(s=>s.label+" "+s.items),...d.experience.flatMap(x=>[x.role,...x.bullets]),...d.projects.flatMap(p=>[p.name,p.tech,...p.bullets])].join("\n")}
-function analyze(){
- const jd=S.jd||"";if(jd.trim().length<40){toast("Paste the job description first.");return null}
- const rt=resumeText(),ok=[],no=[];
- for(const [n,p] of KW){if(rx(p).test(jd))(rx(p).test(rt)?ok:no).push(n)}
- return{ok,no}
-}
+function matchKw(){const jd=S.jd||"",rt=resumeText(),ok=[],no=[];for(const [n,p] of KW){if(rx(p).test(jd))(rx(p).test(rt)?ok:no).push(n)}return{ok,no}}
+function analyze(){if((S.jd||"").trim().length<40){toast("Paste the job description first.");return null}return matchKw()}
 function showMatch(){
  const r=analyze();if(!r)return;
  const tot=r.ok.length+r.no.length,pct=tot?Math.round(r.ok.length/tot*100):0;
@@ -344,7 +395,7 @@ $("b-sortproj").onclick=()=>{
  S.data.projects=S.data.projects.map((p,i)=>({p,i,s:sc(p)})).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.p);
  changed(true);toast(before===S.data.projects.map(p=>p.name).join()?"Projects were already in the best order.":"Projects reordered: best matches first.");
 };
-$("jd").addEventListener("input",e=>{S.jd=e.target.value;save()});
+let jdT;$("jd").addEventListener("input",e=>{S.jd=e.target.value;save();clearTimeout(jdT);jdT=setTimeout(updateAts,300)});
 $("company").addEventListener("input",e=>{S.company=e.target.value;save()});
 
 /* ---------- PDF (real text, ATS friendly) ---------- */
