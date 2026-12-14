@@ -156,6 +156,7 @@ footer p+p{margin-top:6px}
   .pipe{grid-template-columns:minmax(0,1fr)}.arr{height:40px}.arr svg{transform:rotate(90deg)}
   .dgrid,.job{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.cards,.stack,.ai,.stats{grid-template-columns:minmax(0,1fr)}.tabs button{font-size:14px}header .wrap{flex-wrap:nowrap;gap:16px}.logo{font-size:17px;flex:none}nav{flex-wrap:nowrap;overflow-x:auto;gap:18px;font-size:14px;scrollbar-width:none}nav a{white-space:nowrap;flex:none}}
+.jb{margin:8px 0 0;padding-left:18px;color:#cbd5e1;font-size:14.5px;line-height:1.6}.jb li::marker{color:#a855f7}
 </style>
 </head>
 <body>
@@ -312,8 +313,8 @@ footer p+p{margin-top:6px}
 <section id="experience"><div class="wrap">
   <div class="head"><h2 class="grad">Experience and Education</h2></div>
   <div class="xp">
-    <div class="glass job"><div><h3>Software Engineer</h3><p class="cl">Dreamstep Software Innovations · May 2022 – present</p></div><p>Build and maintain full-stack GIS and tracking platforms, design REST APIs and integrations, lead database migrations to PostgreSQL, and manage builds and deployments.</p></div>
-    <div class="glass job"><div><h3>Associate Software Engineer</h3><p class="cl">Dreamstep Software Innovations · May 2019 – Apr 2022</p></div><p>Built responsive Angular and Ionic interfaces, reusable components and MySQL-backed reports with cross-functional teams.</p></div>
+    <div class="glass job"><div><h3>Software Engineer</h3><p class="cl">Dreamstep Software Innovations · May 2022 – present</p></div><ul class="jb"><li>Build and maintain full-stack GIS, fleet-tracking and municipal platforms with Angular, React.js, Node.js/Express and Ionic.</li><li>Led the migration of GPS tracking from MemSQL and land resurvey from MySQL to PostgreSQL.</li><li>Designed restartable batch pipelines for tables with tens of millions of rows, with reconciliation.</li><li>Built secured REST APIs and integrations: GIS-to-ERP property tax, Aadhaar and payment gateways.</li><li>Manage CI/CD with Git and GitHub Actions, Angular CLI builds and Playwright tests.</li></ul></div>
+    <div class="glass job"><div><h3>Associate Software Engineer</h3><p class="cl">Dreamstep Software Innovations · May 2019 – Apr 2022</p></div><ul class="jb"><li>Built responsive Angular, AngularJS and Ionic interfaces and reusable UI components.</li><li>Developed Node.js services and MySQL/MemSQL reports with PDF and Excel export.</li><li>Performed data inserts, updates and validation with cross-functional teams.</li></ul></div>
     <div class="glass job"><div><h3>M.Tech, Information Technology</h3><p class="cl">UCEK, JNTU Kakinada · 2017 – 2019</p></div><p>Aggregate 75.5%.</p></div>
     <div class="glass job"><div><h3>B.Tech, Computer Science</h3><p class="cl">Prasiddha College of Engineering and Technology · 2013 – 2017</p></div><p>Aggregate 78%.</p></div>
   </div>
@@ -363,7 +364,7 @@ footer p+p{margin-top:6px}
   const P=[
     {when:"Nov 2026 – now",live:1,art:"ai",t:"GoldSense AI",c:"Personal project",d:"An AI platform for gold-market intelligence: live prices, macro data and news sentiment, machine-learning forecasts and plain-language answers.",tags:["React","Node.js","TypeScript","pgvector","Python","MCP","Docker"],
      b:["Wrote the requirements, the architecture and the design decisions first.","Set up an Express and TypeScript backend and a Docker Compose stack.","Roadmap: real-time streaming, LLM tool calling, RAG, agents, forecasting and MCP."],link:["https://github.com/srivalliyalla/goldsenseAI","GitHub"]},
-    {when:"2026 – now",live:1,art:"erp",t:"GIS to ERP Property Tax",c:"Municipal ERP integration",d:"Connects surveyed parcels to the municipal ERP so that verified properties become tax assessments.",tags:["Node.js","PostgreSQL","REST APIs","Batch jobs"],
+    {when:"2026 – now",live:1,art:"erp",t:"GIS to ERP Property Tax Integration",c:"Municipal ERP integration",d:"Connects surveyed parcels to the municipal ERP so that verified properties become tax assessments.",tags:["Node.js","PostgreSQL","REST APIs","Batch jobs"],
      b:["Built secured external APIs and batch sync of assessments for each ULB schema.","Built the new property-tax workflow from creation to commissioner approval.","Built a sync dashboard that tracks synced, pending and unmapped records."]},
     {when:"2023 – now",live:1,art:"gis",t:"GIS-Based Land Resurvey & Field Operations Platform",c:"Urban Land Resurvey: web GIS and Ionic field app, Andhra Pradesh",d:"An end-to-end system to survey, verify and certify urban land parcels across the state's urban local bodies.",tags:["Angular","Ionic","PostGIS","Leaflet","Turf.js","Socket.IO","Puppeteer"],
      b:["Built parcel drawing and editing (merge, cut, subtract, buffer, auto-numbering) with topology checks.","Built spatial file import and export with WGS84, UTM 43N/44N and state-boundary validation.","Generated parcel maps and Telugu land certificates as A4 PDFs, plus DLR and RoR reports.","Built ground-truthing forms, survey linkage, appeal workflows and an IGRS document check.","Built real-time sync across users with WebSocket and Socket.IO.","Built a ticketing and workflow module for project phases, issues, tasks and status.","Field app: offline tiles, imagery cache, GNSS rover import, Playwright tests.","Led the move from MySQL to PostgreSQL."]},
@@ -388,7 +389,7 @@ footer p+p{margin-top:6px}
     {art:"rev",t:"Collection & Payment Management System",c:"Collect and Pay",d:"Monitoring of user charges, financial transactions and collection activity.",tags:["Angular","Node.js","MemSQL","Chart.js"],
      b:["Built Chart.js dashboards for collection trends, transaction summaries and financial performance.","Built billing and data integration workflows with optimised MemSQL reporting queries."]}
   ];
-  const card=p=>`<article class="glass card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.art]}</svg>${p.when?`<span class="when">${esc(p.when)}</span>`:""}${p.live?`<span class="when live">Active</span>`:""}</div>
+  const card=p=>`<article class="glass card"><div class="thumb"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p.art]}</svg>${p.live?`<span class="when live">Active</span>`:""}</div>
     <h3>${esc(p.t)}</h3><p class="cl">${esc(p.c)}</p><p>${esc(p.d)}</p><div class="chips">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
     ${p.link?`<a class="lk" href="${esc(p.link[0])}">${esc(p.link[1])} <svg><use href="#i-ext"/></svg></a>`:""}
     ${p.b?`<details><summary>Details <svg><use href="#i-arrow"/></svg></summary><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}</article>`;
